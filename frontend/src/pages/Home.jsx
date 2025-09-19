@@ -12,12 +12,24 @@ export default function Home() {
   const navigate = useNavigate();
   const { t } = useTranslation();
 
-  const userData = { name: "Sachin Kushwaha", phone: "9876543210", email: "abc@xyz.com" };
+  const userData = {
+    name: "Sachin Kushwaha",
+    phone: "9876543210",
+    email: "abc@xyz.com",
+  };
 
   return (
     <div className="bg-sky-200 min-h-screen pb-28">
-      <Header location={location} setLocation={setLocation} onUserClick={() => setDrawerOpen(true)} />
-      <ProfileDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} user={userData} />
+      <Header
+        location={location}
+        setLocation={setLocation}
+        onUserClick={() => setDrawerOpen(true)}
+      />
+      <ProfileDrawer
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        user={userData}
+      />
 
       <div className="flex flex-col lg:flex-row gap-4 justify-center items-center mt-8 px-4">
         <button
@@ -35,7 +47,9 @@ export default function Home() {
       </div>
 
       <div className="flex flex-col items-center mt-8 px-4">
-        <DigipinMap onCellClick={(symbol) => alert(t("Search for:") + " " + symbol)} />
+        <DigipinMap
+          onCellClick={(symbol) => alert(t("Search for:") + " " + symbol)}
+        />
       </div>
 
       <div className="mt-6 flex justify-center gap-0.5 px-4">
@@ -47,7 +61,12 @@ export default function Home() {
         />
         <button
           className="bg-indigo-400 px-6 py-2 rounded-r-xl text-white font-semibold hover:bg-indigo-500 transition"
-          onClick={() => alert(t("Search for:") + " " + search)}
+          onClick={() => {
+            fetch("http://localhost:5000/")
+              .then((res) => res.json())
+              .then((data) => console.log(data))
+              .catch((err) => console.error(err));
+          }}
         >
           🔍
         </button>
